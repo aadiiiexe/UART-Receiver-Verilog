@@ -82,7 +82,7 @@ UART-Receiver-Verilog/
 ├── testbench/
 │   └── UART_rx_tb.v
 ├── simulation/
-│   └── uart_rx_first_test.png
+│   └── first_test_results.txt
 ├── .gitignore
 └── README.md
 ~~~
@@ -99,9 +99,7 @@ FINAL RX DATA = 55
 FRAMING ERROR = 0
 ~~~
 
-The waveform shows the receiver moving through its FSM states, counting data-bit positions, assembling rx_shift_reg, and asserting rx_done for one 25 MHz clock period (40 ns).
-
-![UART RX first ISim simulation](simulation/uart_rx_first_test.png)
+The waveform was inspected to confirm the FSM sequence (IDLE → START → DATA → STOP → IDLE), bit-counter progression from 0 through 7, receive-register reconstruction, and a one-clock-cycle rx_done pulse.
 
 ### How to run in Xilinx ISE / ISim
 
