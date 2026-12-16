@@ -1,0 +1,23 @@
+UART RX - First ISim Test
+=========================
+
+Input frame:
+  Start bit: LOW
+  Data byte: 8'h55 (01010101), LSB first
+  Stop bit: HIGH
+
+Observed ISim console:
+  BYTE RECEIVED = 55
+  FINAL RX DATA = 55
+  FRAMING ERROR = 0
+
+Observed waveform:
+  FSM: IDLE -> START -> DATA -> STOP -> IDLE
+  bit_counter: 0 through 7
+  rx_shift_reg: reconstructed 8'h55
+  rx_done: one 25 MHz clock period (40 ns) HIGH pulse
+
+Scope:
+  This is the first valid-frame simulation only.
+  Additional patterns, framing-error injection, back-to-back frames,
+  reset-during-reception, and FPGA hardware validation remain pending.
